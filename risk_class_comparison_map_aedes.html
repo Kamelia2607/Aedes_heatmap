@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c22e72dba7345c320133912f4b7239a3 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 30px; left: 30px; z-index:9999;
+            background: white; padding: 10px 14px; border: 1px solid #999;
+            border-radius: 6px; font-size: 12px;">
+<b>Predicted vs Actual Risk (Aedes Albopictus)</b><br>
+Low (0–10) — Blue<br>
+Moderate (11–50) — Light Blue<br>
+High (51–200) — Orange<br>
+Very High (>200) — Red<br>
+<hr style="margin:4px 0;">
+<b>Model Accuracy:</b> 0.60<br>
+<b>Macro F1:</b> 0.54
+</div>
+    
+            <div class="folium-map" id="map_c22e72dba7345c320133912f4b7239a3" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c22e72dba7345c320133912f4b7239a3 = L.map(
+                "map_c22e72dba7345c320133912f4b7239a3",
+                {
+                    center: [36.88570754716981, -76.25280188679245],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_73cbf17a108ac3ad9683aff8b2f6a712 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_73cbf17a108ac3ad9683aff8b2f6a712.addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+            var circle_marker_86f175086fe60b7c824b151d773757cb = L.circleMarker(
+                [36.824, -76.259],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_295d42dcaaf24fc23d8ca21976a89895 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a7810d554aa32cf8ef816a2230265db3 = $(`<div id="html_a7810d554aa32cf8ef816a2230265db3" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (80)<br>     <b>Actual risk:</b> High (86)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_295d42dcaaf24fc23d8ca21976a89895.setContent(html_a7810d554aa32cf8ef816a2230265db3);
+            
+        
+
+        circle_marker_86f175086fe60b7c824b151d773757cb.bindPopup(popup_295d42dcaaf24fc23d8ca21976a89895)
+        ;
+
+        
+    
+    
+            var circle_marker_9a6281c17f139b770b8d9a29781138a6 = L.circleMarker(
+                [36.826, -76.282],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b1270580a5f46f4934848e21b84e28ed = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d1ea21ca80c55778576644061cac0ddf = $(`<div id="html_d1ea21ca80c55778576644061cac0ddf" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (175)<br>     <b>Actual risk:</b> Very High (358)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_b1270580a5f46f4934848e21b84e28ed.setContent(html_d1ea21ca80c55778576644061cac0ddf);
+            
+        
+
+        circle_marker_9a6281c17f139b770b8d9a29781138a6.bindPopup(popup_b1270580a5f46f4934848e21b84e28ed)
+        ;
+
+        
+    
+    
+            var circle_marker_47f51e2303a0420feacbb8c694732074 = L.circleMarker(
+                [36.829, -76.267],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_6366ce5551d21190e1747b77495f19ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dda47d220eec3b2f4f135e57280c7f56 = $(`<div id="html_dda47d220eec3b2f4f135e57280c7f56" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (143)<br>     <b>Actual risk:</b> Very High (1095)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_6366ce5551d21190e1747b77495f19ec.setContent(html_dda47d220eec3b2f4f135e57280c7f56);
+            
+        
+
+        circle_marker_47f51e2303a0420feacbb8c694732074.bindPopup(popup_6366ce5551d21190e1747b77495f19ec)
+        ;
+
+        
+    
+    
+            var circle_marker_72dab81b18965607868d505c4328a1de = L.circleMarker(
+                [36.83, -76.278],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_c0665e511b8eb6c2c4d690068e5a4b15 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cd4cbc15c16fcb84a82735914599a76e = $(`<div id="html_cd4cbc15c16fcb84a82735914599a76e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Very High (617)<br>     <b>Actual risk:</b> Very High (782)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_c0665e511b8eb6c2c4d690068e5a4b15.setContent(html_cd4cbc15c16fcb84a82735914599a76e);
+            
+        
+
+        circle_marker_72dab81b18965607868d505c4328a1de.bindPopup(popup_c0665e511b8eb6c2c4d690068e5a4b15)
+        ;
+
+        
+    
+    
+            var circle_marker_3ed5227e071bd44f14da1a9e6a7ab53f = L.circleMarker(
+                [36.83, -76.267],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_40fe44293fa9f4acda72fb1f94f8a5cd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_56ad75990919c0fc165c46b23e79af32 = $(`<div id="html_56ad75990919c0fc165c46b23e79af32" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (177)<br>     <b>Actual risk:</b> Very High (669)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_40fe44293fa9f4acda72fb1f94f8a5cd.setContent(html_56ad75990919c0fc165c46b23e79af32);
+            
+        
+
+        circle_marker_3ed5227e071bd44f14da1a9e6a7ab53f.bindPopup(popup_40fe44293fa9f4acda72fb1f94f8a5cd)
+        ;
+
+        
+    
+    
+            var circle_marker_12d0968fe5391906ea54dee8febd6768 = L.circleMarker(
+                [36.831, -76.274],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_1e1f5a5fdc825f4cbdcc6a756e2b16b1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_acf80f1592ddf69ac2575c3449b22e3e = $(`<div id="html_acf80f1592ddf69ac2575c3449b22e3e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (27)<br>     <b>Actual risk:</b> Low (3)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_1e1f5a5fdc825f4cbdcc6a756e2b16b1.setContent(html_acf80f1592ddf69ac2575c3449b22e3e);
+            
+        
+
+        circle_marker_12d0968fe5391906ea54dee8febd6768.bindPopup(popup_1e1f5a5fdc825f4cbdcc6a756e2b16b1)
+        ;
+
+        
+    
+    
+            var circle_marker_00bd7bd0be51cf33adf8871a96fed207 = L.circleMarker(
+                [36.831, -76.196],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_027a4122ae8b8731dbd7d3ff220504ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d84bdd4d3e1fa8804201b30ff0ef4c26 = $(`<div id="html_d84bdd4d3e1fa8804201b30ff0ef4c26" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (44)<br>     <b>Actual risk:</b> High (152)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_027a4122ae8b8731dbd7d3ff220504ec.setContent(html_d84bdd4d3e1fa8804201b30ff0ef4c26);
+            
+        
+
+        circle_marker_00bd7bd0be51cf33adf8871a96fed207.bindPopup(popup_027a4122ae8b8731dbd7d3ff220504ec)
+        ;
+
+        
+    
+    
+            var circle_marker_61fa0d30667d080438cc83622991d6b5 = L.circleMarker(
+                [36.832, -76.258],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_8fef254d09d3406dd3c2376e9569758b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dd038a702c08f15dada914976f3c68bf = $(`<div id="html_dd038a702c08f15dada914976f3c68bf" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (32)<br>     <b>Actual risk:</b> Low (10)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_8fef254d09d3406dd3c2376e9569758b.setContent(html_dd038a702c08f15dada914976f3c68bf);
+            
+        
+
+        circle_marker_61fa0d30667d080438cc83622991d6b5.bindPopup(popup_8fef254d09d3406dd3c2376e9569758b)
+        ;
+
+        
+    
+    
+            var circle_marker_c0fe6c67703911acaa27a10e077eaa5c = L.circleMarker(
+                [36.834, -76.268],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_0a25c64ea13cd943bb15ef1484c36016 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a1bcab40579c9064fe278a7aad2fd1b7 = $(`<div id="html_a1bcab40579c9064fe278a7aad2fd1b7" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Very High (373)<br>     <b>Actual risk:</b> Very High (1117)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_0a25c64ea13cd943bb15ef1484c36016.setContent(html_a1bcab40579c9064fe278a7aad2fd1b7);
+            
+        
+
+        circle_marker_c0fe6c67703911acaa27a10e077eaa5c.bindPopup(popup_0a25c64ea13cd943bb15ef1484c36016)
+        ;
+
+        
+    
+    
+            var circle_marker_253b3992b71737610c7aac31326af679 = L.circleMarker(
+                [36.835, -76.252],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_25a56af6e6219f56bea8f9fc28e9826a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f6566c3ea3a16129a332b1cce4724631 = $(`<div id="html_f6566c3ea3a16129a332b1cce4724631" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (50)<br>     <b>Actual risk:</b> Very High (854)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_25a56af6e6219f56bea8f9fc28e9826a.setContent(html_f6566c3ea3a16129a332b1cce4724631);
+            
+        
+
+        circle_marker_253b3992b71737610c7aac31326af679.bindPopup(popup_25a56af6e6219f56bea8f9fc28e9826a)
+        ;
+
+        
+    
+    
+            var circle_marker_b0c6227bfce665aec5d1c57a10e0bc3e = L.circleMarker(
+                [36.836, -76.284],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_65a3d678edec78c3f0dfa400e1058a07 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_00ce246258d65ef83c0578eafad7d284 = $(`<div id="html_00ce246258d65ef83c0578eafad7d284" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (159)<br>     <b>Actual risk:</b> Very High (351)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_65a3d678edec78c3f0dfa400e1058a07.setContent(html_00ce246258d65ef83c0578eafad7d284);
+            
+        
+
+        circle_marker_b0c6227bfce665aec5d1c57a10e0bc3e.bindPopup(popup_65a3d678edec78c3f0dfa400e1058a07)
+        ;
+
+        
+    
+    
+            var circle_marker_7d5c08708aa7fd8416a24cecef215d75 = L.circleMarker(
+                [36.837, -76.264],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_fabe14ff6efa0ed6fa9b86798f64b31b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f96c783ceb412034ca49d2ffefe91b95 = $(`<div id="html_f96c783ceb412034ca49d2ffefe91b95" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (94)<br>     <b>Actual risk:</b> Moderate (37)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_fabe14ff6efa0ed6fa9b86798f64b31b.setContent(html_f96c783ceb412034ca49d2ffefe91b95);
+            
+        
+
+        circle_marker_7d5c08708aa7fd8416a24cecef215d75.bindPopup(popup_fabe14ff6efa0ed6fa9b86798f64b31b)
+        ;
+
+        
+    
+    
+            var circle_marker_72dd74df20b7912e4f1859b1a8d9ac38 = L.circleMarker(
+                [36.839, -76.214],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_ab0c6eb907242c38733391048f51fcf0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a952b9df340a71fc43d95815bdc8bf82 = $(`<div id="html_a952b9df340a71fc43d95815bdc8bf82" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (154)<br>     <b>Actual risk:</b> High (149)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_ab0c6eb907242c38733391048f51fcf0.setContent(html_a952b9df340a71fc43d95815bdc8bf82);
+            
+        
+
+        circle_marker_72dd74df20b7912e4f1859b1a8d9ac38.bindPopup(popup_ab0c6eb907242c38733391048f51fcf0)
+        ;
+
+        
+    
+    
+            var circle_marker_12ab4ccb083ed1407434d449a4a16e7a = L.circleMarker(
+                [36.842, -76.194],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_f2e6364d9fb004cb0e264b5ff22e7054 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_435751a724f7cf7f3202e634fafcb1aa = $(`<div id="html_435751a724f7cf7f3202e634fafcb1aa" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (15)<br>     <b>Actual risk:</b> High (85)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_f2e6364d9fb004cb0e264b5ff22e7054.setContent(html_435751a724f7cf7f3202e634fafcb1aa);
+            
+        
+
+        circle_marker_12ab4ccb083ed1407434d449a4a16e7a.bindPopup(popup_f2e6364d9fb004cb0e264b5ff22e7054)
+        ;
+
+        
+    
+    
+            var circle_marker_9a138e1d7e2f39d5727c3913eef4203c = L.circleMarker(
+                [36.843, -76.232],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_200097c980c1ecf12f5173642d18d9f3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ad7966617f59033a9a8958adbe925957 = $(`<div id="html_ad7966617f59033a9a8958adbe925957" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (26)<br>     <b>Actual risk:</b> Moderate (14)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_200097c980c1ecf12f5173642d18d9f3.setContent(html_ad7966617f59033a9a8958adbe925957);
+            
+        
+
+        circle_marker_9a138e1d7e2f39d5727c3913eef4203c.bindPopup(popup_200097c980c1ecf12f5173642d18d9f3)
+        ;
+
+        
+    
+    
+            var circle_marker_f554e4803559a85c94f3e29e06dec8e3 = L.circleMarker(
+                [36.845, -76.257],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_366c057ab259fe4afbf897e507834f98 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0b785f76eb01dc9302a6d1115a2c4753 = $(`<div id="html_0b785f76eb01dc9302a6d1115a2c4753" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (171)<br>     <b>Actual risk:</b> High (149)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_366c057ab259fe4afbf897e507834f98.setContent(html_0b785f76eb01dc9302a6d1115a2c4753);
+            
+        
+
+        circle_marker_f554e4803559a85c94f3e29e06dec8e3.bindPopup(popup_366c057ab259fe4afbf897e507834f98)
+        ;
+
+        
+    
+    
+            var circle_marker_2b40e156733aeeb614a98c1d50d811d5 = L.circleMarker(
+                [36.845, -76.213],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_4f6c046e4d538c5d400b61b56a982593 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e20f095992db95d2b7bf8932d6d34b51 = $(`<div id="html_e20f095992db95d2b7bf8932d6d34b51" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (2)<br>     <b>Actual risk:</b> Low (4)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_4f6c046e4d538c5d400b61b56a982593.setContent(html_e20f095992db95d2b7bf8932d6d34b51);
+            
+        
+
+        circle_marker_2b40e156733aeeb614a98c1d50d811d5.bindPopup(popup_4f6c046e4d538c5d400b61b56a982593)
+        ;
+
+        
+    
+    
+            var circle_marker_52ac4065ba32870b78738d50db90c392 = L.circleMarker(
+                [36.845, -76.191],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_4a80b4ff9eb473c7b8610e729355ed4c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cda5596011997f52c1a69d518956437b = $(`<div id="html_cda5596011997f52c1a69d518956437b" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (23)<br>     <b>Actual risk:</b> Moderate (50)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_4a80b4ff9eb473c7b8610e729355ed4c.setContent(html_cda5596011997f52c1a69d518956437b);
+            
+        
+
+        circle_marker_52ac4065ba32870b78738d50db90c392.bindPopup(popup_4a80b4ff9eb473c7b8610e729355ed4c)
+        ;
+
+        
+    
+    
+            var circle_marker_72787281e4a6254ced25ac897b888a22 = L.circleMarker(
+                [36.847, -76.274],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_e931b1b0b4c33f2e597bf734b3c37335 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_388e8d3d3a9c490e2973644279a82b4f = $(`<div id="html_388e8d3d3a9c490e2973644279a82b4f" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (38)<br>     <b>Actual risk:</b> Moderate (31)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_e931b1b0b4c33f2e597bf734b3c37335.setContent(html_388e8d3d3a9c490e2973644279a82b4f);
+            
+        
+
+        circle_marker_72787281e4a6254ced25ac897b888a22.bindPopup(popup_e931b1b0b4c33f2e597bf734b3c37335)
+        ;
+
+        
+    
+    
+            var circle_marker_9ca2b91fbf343030fb1b6b410fd4ad16 = L.circleMarker(
+                [36.848, -76.239],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b73cf953b770cc8710a2af9ae24cfb85 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fd106d723ec50c8113aa76348e64619a = $(`<div id="html_fd106d723ec50c8113aa76348e64619a" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (78)<br>     <b>Actual risk:</b> High (132)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_b73cf953b770cc8710a2af9ae24cfb85.setContent(html_fd106d723ec50c8113aa76348e64619a);
+            
+        
+
+        circle_marker_9ca2b91fbf343030fb1b6b410fd4ad16.bindPopup(popup_b73cf953b770cc8710a2af9ae24cfb85)
+        ;
+
+        
+    
+    
+            var circle_marker_5e5d0fec54b4af5c284b2366d2f97487 = L.circleMarker(
+                [36.848, -76.203],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_bef75e4adb2f674baff5be98030dfb23 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_295c40185f549b45056f9cc59660cc19 = $(`<div id="html_295c40185f549b45056f9cc59660cc19" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (171)<br>     <b>Actual risk:</b> Very High (359)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_bef75e4adb2f674baff5be98030dfb23.setContent(html_295c40185f549b45056f9cc59660cc19);
+            
+        
+
+        circle_marker_5e5d0fec54b4af5c284b2366d2f97487.bindPopup(popup_bef75e4adb2f674baff5be98030dfb23)
+        ;
+
+        
+    
+    
+            var circle_marker_916948e084c2006a4f01835e0a2b39d3 = L.circleMarker(
+                [36.85, -76.22],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_50c26df450295bf935a00dd14b71ffed = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e29767efdb8df1245115eca5b19599ab = $(`<div id="html_e29767efdb8df1245115eca5b19599ab" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (88)<br>     <b>Actual risk:</b> Moderate (13)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_50c26df450295bf935a00dd14b71ffed.setContent(html_e29767efdb8df1245115eca5b19599ab);
+            
+        
+
+        circle_marker_916948e084c2006a4f01835e0a2b39d3.bindPopup(popup_50c26df450295bf935a00dd14b71ffed)
+        ;
+
+        
+    
+    
+            var circle_marker_bf0db845ba3377b49514a39403e70556 = L.circleMarker(
+                [36.851, -76.233],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b1da7c7f6e450073e3adfaf0dd1e6b82 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3e82eb5a5bf30729e37476ae1556fa3b = $(`<div id="html_3e82eb5a5bf30729e37476ae1556fa3b" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (78)<br>     <b>Actual risk:</b> Very High (250)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_b1da7c7f6e450073e3adfaf0dd1e6b82.setContent(html_3e82eb5a5bf30729e37476ae1556fa3b);
+            
+        
+
+        circle_marker_bf0db845ba3377b49514a39403e70556.bindPopup(popup_b1da7c7f6e450073e3adfaf0dd1e6b82)
+        ;
+
+        
+    
+    
+            var circle_marker_e53fb645f9ace551bac84b1d545ac766 = L.circleMarker(
+                [36.854, -76.294],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_fff6e34bd04eae72951aa023aaf39b82 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7b2502e180ca1baa49f839b5d137afdb = $(`<div id="html_7b2502e180ca1baa49f839b5d137afdb" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (116)<br>     <b>Actual risk:</b> Moderate (26)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_fff6e34bd04eae72951aa023aaf39b82.setContent(html_7b2502e180ca1baa49f839b5d137afdb);
+            
+        
+
+        circle_marker_e53fb645f9ace551bac84b1d545ac766.bindPopup(popup_fff6e34bd04eae72951aa023aaf39b82)
+        ;
+
+        
+    
+    
+            var circle_marker_491740992ef92ff1693ffb4cb448a854 = L.circleMarker(
+                [36.854, -76.187],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_334f6f0726425bca0984eae63d024d53 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_36c173d32690cd4921f3e43c75a0d6e1 = $(`<div id="html_36c173d32690cd4921f3e43c75a0d6e1" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (46)<br>     <b>Actual risk:</b> High (63)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_334f6f0726425bca0984eae63d024d53.setContent(html_36c173d32690cd4921f3e43c75a0d6e1);
+            
+        
+
+        circle_marker_491740992ef92ff1693ffb4cb448a854.bindPopup(popup_334f6f0726425bca0984eae63d024d53)
+        ;
+
+        
+    
+    
+            var circle_marker_85ba3dbbaf354462d962f8087a4ea1dc = L.circleMarker(
+                [36.855, -76.239],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_2a0d6d4b39f6ee838f367c55adb038e8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_32c531a9a767718901c59e29f775bf36 = $(`<div id="html_32c531a9a767718901c59e29f775bf36" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (111)<br>     <b>Actual risk:</b> High (64)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_2a0d6d4b39f6ee838f367c55adb038e8.setContent(html_32c531a9a767718901c59e29f775bf36);
+            
+        
+
+        circle_marker_85ba3dbbaf354462d962f8087a4ea1dc.bindPopup(popup_2a0d6d4b39f6ee838f367c55adb038e8)
+        ;
+
+        
+    
+    
+            var circle_marker_4c52a50a1fdafbd3c5505c53a49118ba = L.circleMarker(
+                [36.858, -76.293],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_c4baefb13de8498442481a0337643813 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c7799a5e7e2194c163b0468537d49a72 = $(`<div id="html_c7799a5e7e2194c163b0468537d49a72" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (2)<br>     <b>Actual risk:</b> Low (2)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_c4baefb13de8498442481a0337643813.setContent(html_c7799a5e7e2194c163b0468537d49a72);
+            
+        
+
+        circle_marker_4c52a50a1fdafbd3c5505c53a49118ba.bindPopup(popup_c4baefb13de8498442481a0337643813)
+        ;
+
+        
+    
+    
+            var circle_marker_2feb1a0e44f02713e8810726ec0d112f = L.circleMarker(
+                [36.858, -76.255],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_3ea9b94d564131200701ccb5cf13950d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9c7a32a5d135f2237db730574222a270 = $(`<div id="html_9c7a32a5d135f2237db730574222a270" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (60)<br>     <b>Actual risk:</b> High (52)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_3ea9b94d564131200701ccb5cf13950d.setContent(html_9c7a32a5d135f2237db730574222a270);
+            
+        
+
+        circle_marker_2feb1a0e44f02713e8810726ec0d112f.bindPopup(popup_3ea9b94d564131200701ccb5cf13950d)
+        ;
+
+        
+    
+    
+            var circle_marker_bbc98ec67ffab18a88e59f49db2125bc = L.circleMarker(
+                [36.859, -76.187],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b7abfe46a11995fe6ce048fca33fdc2c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2a078950a3cf853112c21106256bf390 = $(`<div id="html_2a078950a3cf853112c21106256bf390" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (52)<br>     <b>Actual risk:</b> High (125)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_b7abfe46a11995fe6ce048fca33fdc2c.setContent(html_2a078950a3cf853112c21106256bf390);
+            
+        
+
+        circle_marker_bbc98ec67ffab18a88e59f49db2125bc.bindPopup(popup_b7abfe46a11995fe6ce048fca33fdc2c)
+        ;
+
+        
+    
+    
+            var circle_marker_b059168be956f7ea498fff780696e4af = L.circleMarker(
+                [36.86, -76.283],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_48850ba3abd066dce8763fa6efe6dc09 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dff4d3b862f0c1b331afff6dce057874 = $(`<div id="html_dff4d3b862f0c1b331afff6dce057874" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (89)<br>     <b>Actual risk:</b> High (126)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_48850ba3abd066dce8763fa6efe6dc09.setContent(html_dff4d3b862f0c1b331afff6dce057874);
+            
+        
+
+        circle_marker_b059168be956f7ea498fff780696e4af.bindPopup(popup_48850ba3abd066dce8763fa6efe6dc09)
+        ;
+
+        
+    
+    
+            var circle_marker_c7907aab890f47ea4f2570138458679b = L.circleMarker(
+                [36.86, -76.258],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_2efee6cddc0c3b67a1e7c816f707308d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_41a9ea9d2e132bee8e1248c90e317085 = $(`<div id="html_41a9ea9d2e132bee8e1248c90e317085" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (121)<br>     <b>Actual risk:</b> Very High (208)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_2efee6cddc0c3b67a1e7c816f707308d.setContent(html_41a9ea9d2e132bee8e1248c90e317085);
+            
+        
+
+        circle_marker_c7907aab890f47ea4f2570138458679b.bindPopup(popup_2efee6cddc0c3b67a1e7c816f707308d)
+        ;
+
+        
+    
+    
+            var circle_marker_5230b46567cd540410e8be84bb404b10 = L.circleMarker(
+                [36.862, -76.232],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_82591a77ce11cb6d7fb58630c20dd862 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e6704b4bb6fdb1287f67a44109c7456c = $(`<div id="html_e6704b4bb6fdb1287f67a44109c7456c" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (115)<br>     <b>Actual risk:</b> High (167)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_82591a77ce11cb6d7fb58630c20dd862.setContent(html_e6704b4bb6fdb1287f67a44109c7456c);
+            
+        
+
+        circle_marker_5230b46567cd540410e8be84bb404b10.bindPopup(popup_82591a77ce11cb6d7fb58630c20dd862)
+        ;
+
+        
+    
+    
+            var circle_marker_0bc1c9ac773417534bd1057e403fd06e = L.circleMarker(
+                [36.863, -76.208],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_ee3233b80bdcde502f84321349f1bd22 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b23234ef092e027f15c4272a3a2d1029 = $(`<div id="html_b23234ef092e027f15c4272a3a2d1029" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (179)<br>     <b>Actual risk:</b> High (110)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_ee3233b80bdcde502f84321349f1bd22.setContent(html_b23234ef092e027f15c4272a3a2d1029);
+            
+        
+
+        circle_marker_0bc1c9ac773417534bd1057e403fd06e.bindPopup(popup_ee3233b80bdcde502f84321349f1bd22)
+        ;
+
+        
+    
+    
+            var circle_marker_38bc3be7e17b8f1aa69a4df197821219 = L.circleMarker(
+                [36.864, -76.257],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_eb6e7c3305e200ca85a4e1d65cf4db8c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4cda961f4f77b8237c4225ec981d13c0 = $(`<div id="html_4cda961f4f77b8237c4225ec981d13c0" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (115)<br>     <b>Actual risk:</b> High (182)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_eb6e7c3305e200ca85a4e1d65cf4db8c.setContent(html_4cda961f4f77b8237c4225ec981d13c0);
+            
+        
+
+        circle_marker_38bc3be7e17b8f1aa69a4df197821219.bindPopup(popup_eb6e7c3305e200ca85a4e1d65cf4db8c)
+        ;
+
+        
+    
+    
+            var circle_marker_0331b14a6a6d7ddb594c3e05ff0810f5 = L.circleMarker(
+                [36.866, -76.309],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_83ec31dfcdf60bb9d6a2a010eef00fc9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f39001271bb227e15d78424bf3ee4cd0 = $(`<div id="html_f39001271bb227e15d78424bf3ee4cd0" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (193)<br>     <b>Actual risk:</b> Very High (296)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_83ec31dfcdf60bb9d6a2a010eef00fc9.setContent(html_f39001271bb227e15d78424bf3ee4cd0);
+            
+        
+
+        circle_marker_0331b14a6a6d7ddb594c3e05ff0810f5.bindPopup(popup_83ec31dfcdf60bb9d6a2a010eef00fc9)
+        ;
+
+        
+    
+    
+            var circle_marker_b750af3d9727d8d6616064ec52e77c16 = L.circleMarker(
+                [36.866, -76.207],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_65b4d81a728446548014dc0dd33bef56 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f86d2372096d4a5bd94826205a8a58b9 = $(`<div id="html_f86d2372096d4a5bd94826205a8a58b9" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (116)<br>     <b>Actual risk:</b> Very High (368)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_65b4d81a728446548014dc0dd33bef56.setContent(html_f86d2372096d4a5bd94826205a8a58b9);
+            
+        
+
+        circle_marker_b750af3d9727d8d6616064ec52e77c16.bindPopup(popup_65b4d81a728446548014dc0dd33bef56)
+        ;
+
+        
+    
+    
+            var circle_marker_0a335533012b8e1e711354482d7a7260 = L.circleMarker(
+                [36.867, -76.275],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_7247d1fa5837080403971519836b7301 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_085335ec6acff59851b82ca30bd22f67 = $(`<div id="html_085335ec6acff59851b82ca30bd22f67" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (148)<br>     <b>Actual risk:</b> Very High (364)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_7247d1fa5837080403971519836b7301.setContent(html_085335ec6acff59851b82ca30bd22f67);
+            
+        
+
+        circle_marker_0a335533012b8e1e711354482d7a7260.bindPopup(popup_7247d1fa5837080403971519836b7301)
+        ;
+
+        
+    
+    
+            var circle_marker_2cb190f4a4aecaf28a2346959f153f39 = L.circleMarker(
+                [36.868, -76.263],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_f766d3d2b5602142e238748f45c0d5f2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f5475825250a936d4773eb80ec5d758e = $(`<div id="html_f5475825250a936d4773eb80ec5d758e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (89)<br>     <b>Actual risk:</b> High (132)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_f766d3d2b5602142e238748f45c0d5f2.setContent(html_f5475825250a936d4773eb80ec5d758e);
+            
+        
+
+        circle_marker_2cb190f4a4aecaf28a2346959f153f39.bindPopup(popup_f766d3d2b5602142e238748f45c0d5f2)
+        ;
+
+        
+    
+    
+            var circle_marker_5dacc03208896bec9556ed2a4e0b2d08 = L.circleMarker(
+                [36.871, -76.205],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_ee1452949c2e4e07e6a887c6ccb77a21 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a4c3697741488a821f0fff7140e959ef = $(`<div id="html_a4c3697741488a821f0fff7140e959ef" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (67)<br>     <b>Actual risk:</b> High (138)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_ee1452949c2e4e07e6a887c6ccb77a21.setContent(html_a4c3697741488a821f0fff7140e959ef);
+            
+        
+
+        circle_marker_5dacc03208896bec9556ed2a4e0b2d08.bindPopup(popup_ee1452949c2e4e07e6a887c6ccb77a21)
+        ;
+
+        
+    
+    
+            var circle_marker_011e0f1a4c0d75724845bc31dc749cd1 = L.circleMarker(
+                [36.872, -76.274],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_9c6ffb52c2c98b875d5f90cb0f60eec0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_613b0962582cc9520d261b9fc40ecb7d = $(`<div id="html_613b0962582cc9520d261b9fc40ecb7d" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (21)<br>     <b>Actual risk:</b> High (76)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_9c6ffb52c2c98b875d5f90cb0f60eec0.setContent(html_613b0962582cc9520d261b9fc40ecb7d);
+            
+        
+
+        circle_marker_011e0f1a4c0d75724845bc31dc749cd1.bindPopup(popup_9c6ffb52c2c98b875d5f90cb0f60eec0)
+        ;
+
+        
+    
+    
+            var circle_marker_8e638f8563e4a872a23f1ab41d2e456a = L.circleMarker(
+                [36.872, -76.222],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_a98583603323c413b71b9a35876eed72 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_04b5a10e98752816973d8b14115bdca1 = $(`<div id="html_04b5a10e98752816973d8b14115bdca1" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (127)<br>     <b>Actual risk:</b> Very High (586)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_a98583603323c413b71b9a35876eed72.setContent(html_04b5a10e98752816973d8b14115bdca1);
+            
+        
+
+        circle_marker_8e638f8563e4a872a23f1ab41d2e456a.bindPopup(popup_a98583603323c413b71b9a35876eed72)
+        ;
+
+        
+    
+    
+            var circle_marker_71de47efde744d1b74bfe3ca856052a9 = L.circleMarker(
+                [36.873, -76.307],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_40aa97bb8bbe3dd68a2ee11da3a01b97 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e9e7cba3871957cf2c2ce1d588da61d1 = $(`<div id="html_e9e7cba3871957cf2c2ce1d588da61d1" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (46)<br>     <b>Actual risk:</b> Moderate (49)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_40aa97bb8bbe3dd68a2ee11da3a01b97.setContent(html_e9e7cba3871957cf2c2ce1d588da61d1);
+            
+        
+
+        circle_marker_71de47efde744d1b74bfe3ca856052a9.bindPopup(popup_40aa97bb8bbe3dd68a2ee11da3a01b97)
+        ;
+
+        
+    
+    
+            var circle_marker_8e2b3d034f3b3f007d2f6ce8105309d1 = L.circleMarker(
+                [36.874, -76.249],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b4fdc0618a496182b560d321921fdd68 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_78c59740ad73ebcffe54f2ae9fdd3e5a = $(`<div id="html_78c59740ad73ebcffe54f2ae9fdd3e5a" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (12)<br>     <b>Actual risk:</b> Moderate (32)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_b4fdc0618a496182b560d321921fdd68.setContent(html_78c59740ad73ebcffe54f2ae9fdd3e5a);
+            
+        
+
+        circle_marker_8e2b3d034f3b3f007d2f6ce8105309d1.bindPopup(popup_b4fdc0618a496182b560d321921fdd68)
+        ;
+
+        
+    
+    
+            var circle_marker_0e6c54587480727b229539f34698f49f = L.circleMarker(
+                [36.875, -76.268],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_217f480fed4842c21d3dfe5fce283068 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bd6cf0e828b5c500502cf98467ffcba4 = $(`<div id="html_bd6cf0e828b5c500502cf98467ffcba4" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (36)<br>     <b>Actual risk:</b> High (74)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_217f480fed4842c21d3dfe5fce283068.setContent(html_bd6cf0e828b5c500502cf98467ffcba4);
+            
+        
+
+        circle_marker_0e6c54587480727b229539f34698f49f.bindPopup(popup_217f480fed4842c21d3dfe5fce283068)
+        ;
+
+        
+    
+    
+            var circle_marker_1b8e245cc0e4bac9f7fffdb78de35f05 = L.circleMarker(
+                [36.875, -76.223],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b6c81db9586dff38cd0db0c5dc178a8e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_498cf18a1814a44ef8ca40104730c94d = $(`<div id="html_498cf18a1814a44ef8ca40104730c94d" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (110)<br>     <b>Actual risk:</b> Very High (209)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_b6c81db9586dff38cd0db0c5dc178a8e.setContent(html_498cf18a1814a44ef8ca40104730c94d);
+            
+        
+
+        circle_marker_1b8e245cc0e4bac9f7fffdb78de35f05.bindPopup(popup_b6c81db9586dff38cd0db0c5dc178a8e)
+        ;
+
+        
+    
+    
+            var circle_marker_02cd6fc9469f21ecf38afdc7a5e5dbc0 = L.circleMarker(
+                [36.876, -76.305],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_89f70e490033bea2ea1d1608d132da1a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d97b77b463b4158fec76b61b402161d1 = $(`<div id="html_d97b77b463b4158fec76b61b402161d1" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (2)<br>     <b>Actual risk:</b> Low (3)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_89f70e490033bea2ea1d1608d132da1a.setContent(html_d97b77b463b4158fec76b61b402161d1);
+            
+        
+
+        circle_marker_02cd6fc9469f21ecf38afdc7a5e5dbc0.bindPopup(popup_89f70e490033bea2ea1d1608d132da1a)
+        ;
+
+        
+    
+    
+            var circle_marker_c893830278b9f7461396b59430376f94 = L.circleMarker(
+                [36.876, -76.283],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b7a2e2a3cf27a0e1eb3c0abde75d510d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c1f0c2e83886a43f65093b909e284a4e = $(`<div id="html_c1f0c2e83886a43f65093b909e284a4e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (100)<br>     <b>Actual risk:</b> Moderate (24)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_b7a2e2a3cf27a0e1eb3c0abde75d510d.setContent(html_c1f0c2e83886a43f65093b909e284a4e);
+            
+        
+
+        circle_marker_c893830278b9f7461396b59430376f94.bindPopup(popup_b7a2e2a3cf27a0e1eb3c0abde75d510d)
+        ;
+
+        
+    
+    
+            var circle_marker_16ea8794df91067468503a831b1cd452 = L.circleMarker(
+                [36.877, -76.277],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_082506541f955560c721a476aa52a83b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fff9c00e2a3a194f0f3d3bea02402bf2 = $(`<div id="html_fff9c00e2a3a194f0f3d3bea02402bf2" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (18)<br>     <b>Actual risk:</b> Moderate (16)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_082506541f955560c721a476aa52a83b.setContent(html_fff9c00e2a3a194f0f3d3bea02402bf2);
+            
+        
+
+        circle_marker_16ea8794df91067468503a831b1cd452.bindPopup(popup_082506541f955560c721a476aa52a83b)
+        ;
+
+        
+    
+    
+            var circle_marker_dd43e4da8226c76dd753350627198616 = L.circleMarker(
+                [36.877, -76.27],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_0c981ba156052714282d63924460cfab = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6a62da5b6b801be8b76b031d3c4695c1 = $(`<div id="html_6a62da5b6b801be8b76b031d3c4695c1" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (1)<br>     <b>Actual risk:</b> Low (1)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_0c981ba156052714282d63924460cfab.setContent(html_6a62da5b6b801be8b76b031d3c4695c1);
+            
+        
+
+        circle_marker_dd43e4da8226c76dd753350627198616.bindPopup(popup_0c981ba156052714282d63924460cfab)
+        ;
+
+        
+    
+    
+            var circle_marker_b4452081090b26757d1f91619565c949 = L.circleMarker(
+                [36.878, -76.258],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_a63003c183d6532e2a0b781a9a1c2bd6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0da8c5293eccec5966d797b794f8521e = $(`<div id="html_0da8c5293eccec5966d797b794f8521e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (121)<br>     <b>Actual risk:</b> High (134)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_a63003c183d6532e2a0b781a9a1c2bd6.setContent(html_0da8c5293eccec5966d797b794f8521e);
+            
+        
+
+        circle_marker_b4452081090b26757d1f91619565c949.bindPopup(popup_a63003c183d6532e2a0b781a9a1c2bd6)
+        ;
+
+        
+    
+    
+            var circle_marker_5414581e274e0829bca4df0938a249a7 = L.circleMarker(
+                [36.879, -76.236],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_003f262400d9630588e7d7f834abaf52 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b6ac77f313409aa5c5133ab850806642 = $(`<div id="html_b6ac77f313409aa5c5133ab850806642" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (69)<br>     <b>Actual risk:</b> High (114)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_003f262400d9630588e7d7f834abaf52.setContent(html_b6ac77f313409aa5c5133ab850806642);
+            
+        
+
+        circle_marker_5414581e274e0829bca4df0938a249a7.bindPopup(popup_003f262400d9630588e7d7f834abaf52)
+        ;
+
+        
+    
+    
+            var circle_marker_3d38120bf68c8f8c316ec6d05c5698d4 = L.circleMarker(
+                [36.88, -76.313],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_f5434861768747ca01f5cae6b4d78e86 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fb062fe91fe46a3f539bf455975285e7 = $(`<div id="html_fb062fe91fe46a3f539bf455975285e7" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (24)<br>     <b>Actual risk:</b> Moderate (14)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_f5434861768747ca01f5cae6b4d78e86.setContent(html_fb062fe91fe46a3f539bf455975285e7);
+            
+        
+
+        circle_marker_3d38120bf68c8f8c316ec6d05c5698d4.bindPopup(popup_f5434861768747ca01f5cae6b4d78e86)
+        ;
+
+        
+    
+    
+            var circle_marker_080c1618e1a29ae53da6771455975dc3 = L.circleMarker(
+                [36.88, -76.296],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_197e04f51d7c1ea0f39b7a05f8df8d85 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b06395f754b6138da1717c32cde9364c = $(`<div id="html_b06395f754b6138da1717c32cde9364c" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (108)<br>     <b>Actual risk:</b> Very High (207)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_197e04f51d7c1ea0f39b7a05f8df8d85.setContent(html_b06395f754b6138da1717c32cde9364c);
+            
+        
+
+        circle_marker_080c1618e1a29ae53da6771455975dc3.bindPopup(popup_197e04f51d7c1ea0f39b7a05f8df8d85)
+        ;
+
+        
+    
+    
+            var circle_marker_6b62a95ca15f0cfcfe88ab6050901780 = L.circleMarker(
+                [36.882, -76.238],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_d18062e39e044c1deabcfc9140fd0866 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5f897e574497451f2860d82e92280155 = $(`<div id="html_5f897e574497451f2860d82e92280155" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (11)<br>     <b>Actual risk:</b> Low (9)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_d18062e39e044c1deabcfc9140fd0866.setContent(html_5f897e574497451f2860d82e92280155);
+            
+        
+
+        circle_marker_6b62a95ca15f0cfcfe88ab6050901780.bindPopup(popup_d18062e39e044c1deabcfc9140fd0866)
+        ;
+
+        
+    
+    
+            var circle_marker_a0f0fc127a1b9b50e2ec663907e708ba = L.circleMarker(
+                [36.884, -76.291],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_c00b412202de6e838bd4ef3e55cd432f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_48459817dd9912e0968c551195ba4a45 = $(`<div id="html_48459817dd9912e0968c551195ba4a45" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (134)<br>     <b>Actual risk:</b> High (74)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_c00b412202de6e838bd4ef3e55cd432f.setContent(html_48459817dd9912e0968c551195ba4a45);
+            
+        
+
+        circle_marker_a0f0fc127a1b9b50e2ec663907e708ba.bindPopup(popup_c00b412202de6e838bd4ef3e55cd432f)
+        ;
+
+        
+    
+    
+            var circle_marker_99d743b3988894291e3c41d08cfda6e3 = L.circleMarker(
+                [36.886, -76.268],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_8ed0d9658cd361d74d2cbee6b833bc1d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c9a84420a4861077556a1cbe27a85ed5 = $(`<div id="html_c9a84420a4861077556a1cbe27a85ed5" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (71)<br>     <b>Actual risk:</b> Very High (209)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_8ed0d9658cd361d74d2cbee6b833bc1d.setContent(html_c9a84420a4861077556a1cbe27a85ed5);
+            
+        
+
+        circle_marker_99d743b3988894291e3c41d08cfda6e3.bindPopup(popup_8ed0d9658cd361d74d2cbee6b833bc1d)
+        ;
+
+        
+    
+    
+            var circle_marker_65916f328914b8b26f30204a5f4d82f7 = L.circleMarker(
+                [36.887, -76.299],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_f52fcd2221bd865dbac49e4ff816ba75 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7d929c5db4f12da1c40809d5481791da = $(`<div id="html_7d929c5db4f12da1c40809d5481791da" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (83)<br>     <b>Actual risk:</b> High (97)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_f52fcd2221bd865dbac49e4ff816ba75.setContent(html_7d929c5db4f12da1c40809d5481791da);
+            
+        
+
+        circle_marker_65916f328914b8b26f30204a5f4d82f7.bindPopup(popup_f52fcd2221bd865dbac49e4ff816ba75)
+        ;
+
+        
+    
+    
+            var circle_marker_ecead707aa8194e0f4ae4aa2f1ebdc74 = L.circleMarker(
+                [36.89, -76.253],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_5acd8c50f13aa63c817de6e8f3130b78 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_09d7aa8ba74ac8a70a7e687393004a0d = $(`<div id="html_09d7aa8ba74ac8a70a7e687393004a0d" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (107)<br>     <b>Actual risk:</b> High (93)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_5acd8c50f13aa63c817de6e8f3130b78.setContent(html_09d7aa8ba74ac8a70a7e687393004a0d);
+            
+        
+
+        circle_marker_ecead707aa8194e0f4ae4aa2f1ebdc74.bindPopup(popup_5acd8c50f13aa63c817de6e8f3130b78)
+        ;
+
+        
+    
+    
+            var circle_marker_fb8863580628a308a9271b0134baa18d = L.circleMarker(
+                [36.891, -76.217],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_5891d11469e936b11305fb060ab9eaaf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0f3e3aaad125a390165ef84e40efe806 = $(`<div id="html_0f3e3aaad125a390165ef84e40efe806" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (129)<br>     <b>Actual risk:</b> High (109)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_5891d11469e936b11305fb060ab9eaaf.setContent(html_0f3e3aaad125a390165ef84e40efe806);
+            
+        
+
+        circle_marker_fb8863580628a308a9271b0134baa18d.bindPopup(popup_5891d11469e936b11305fb060ab9eaaf)
+        ;
+
+        
+    
+    
+            var circle_marker_21d458dcf4de5a01abfbf55f9c36d265 = L.circleMarker(
+                [36.893, -76.312],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_30c5d816f1ecbf9f53a3fa219f32863d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_71800299b9a5d177828e1ec035bb6e2a = $(`<div id="html_71800299b9a5d177828e1ec035bb6e2a" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (55)<br>     <b>Actual risk:</b> Moderate (19)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_30c5d816f1ecbf9f53a3fa219f32863d.setContent(html_71800299b9a5d177828e1ec035bb6e2a);
+            
+        
+
+        circle_marker_21d458dcf4de5a01abfbf55f9c36d265.bindPopup(popup_30c5d816f1ecbf9f53a3fa219f32863d)
+        ;
+
+        
+    
+    
+            var circle_marker_704dc2a2ef11c5d41b9f20c555e65a18 = L.circleMarker(
+                [36.894, -76.308],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_080ac369069475dd87034fe08bcf78ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_317fdeac481637b343421639893c54ab = $(`<div id="html_317fdeac481637b343421639893c54ab" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (18)<br>     <b>Actual risk:</b> Moderate (29)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_080ac369069475dd87034fe08bcf78ec.setContent(html_317fdeac481637b343421639893c54ab);
+            
+        
+
+        circle_marker_704dc2a2ef11c5d41b9f20c555e65a18.bindPopup(popup_080ac369069475dd87034fe08bcf78ec)
+        ;
+
+        
+    
+    
+            var circle_marker_22301abe6ee3f315eae151f503e2fcd4 = L.circleMarker(
+                [36.894, -76.246],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_8f1c08b57b3fd1b31181119cf30b71e5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c70f5c587a5a96d06d845a358c4a6506 = $(`<div id="html_c70f5c587a5a96d06d845a358c4a6506" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (162)<br>     <b>Actual risk:</b> Very High (389)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_8f1c08b57b3fd1b31181119cf30b71e5.setContent(html_c70f5c587a5a96d06d845a358c4a6506);
+            
+        
+
+        circle_marker_22301abe6ee3f315eae151f503e2fcd4.bindPopup(popup_8f1c08b57b3fd1b31181119cf30b71e5)
+        ;
+
+        
+    
+    
+            var circle_marker_aaa7081ae1290e418c27e2835da5c054 = L.circleMarker(
+                [36.894, -76.224],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_1b9c3faaf926ed0d254588caf579866e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9e71ba9ed01ee20a78ee92b2a49c376d = $(`<div id="html_9e71ba9ed01ee20a78ee92b2a49c376d" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (8)<br>     <b>Actual risk:</b> Low (3)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_1b9c3faaf926ed0d254588caf579866e.setContent(html_9e71ba9ed01ee20a78ee92b2a49c376d);
+            
+        
+
+        circle_marker_aaa7081ae1290e418c27e2835da5c054.bindPopup(popup_1b9c3faaf926ed0d254588caf579866e)
+        ;
+
+        
+    
+    
+            var circle_marker_68974be69fe33a0f7c7a768e92a7742f = L.circleMarker(
+                [36.895, -76.3],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_01ab629d22d22edfba57f048f682719d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_705bb64f77e48e23e4b8cfad8b75db9e = $(`<div id="html_705bb64f77e48e23e4b8cfad8b75db9e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (91)<br>     <b>Actual risk:</b> High (74)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_01ab629d22d22edfba57f048f682719d.setContent(html_705bb64f77e48e23e4b8cfad8b75db9e);
+            
+        
+
+        circle_marker_68974be69fe33a0f7c7a768e92a7742f.bindPopup(popup_01ab629d22d22edfba57f048f682719d)
+        ;
+
+        
+    
+    
+            var circle_marker_94724572d581663094aef26ad99792c5 = L.circleMarker(
+                [36.896, -76.257],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_dda649a50d8273a522a11d6717792278 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0e40758329c4f76ec8835826b7cd529e = $(`<div id="html_0e40758329c4f76ec8835826b7cd529e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (181)<br>     <b>Actual risk:</b> High (126)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_dda649a50d8273a522a11d6717792278.setContent(html_0e40758329c4f76ec8835826b7cd529e);
+            
+        
+
+        circle_marker_94724572d581663094aef26ad99792c5.bindPopup(popup_dda649a50d8273a522a11d6717792278)
+        ;
+
+        
+    
+    
+            var circle_marker_8cedb8feb65fa1461401258caf73e9ca = L.circleMarker(
+                [36.896, -76.209],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_851fb9f30880439c7bf14c0e40e0bd02 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3b931a14890f4ff3893936ef67afd2b1 = $(`<div id="html_3b931a14890f4ff3893936ef67afd2b1" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (2)<br>     <b>Actual risk:</b> Low (5)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_851fb9f30880439c7bf14c0e40e0bd02.setContent(html_3b931a14890f4ff3893936ef67afd2b1);
+            
+        
+
+        circle_marker_8cedb8feb65fa1461401258caf73e9ca.bindPopup(popup_851fb9f30880439c7bf14c0e40e0bd02)
+        ;
+
+        
+    
+    
+            var circle_marker_b6cca59a9fa30453371ea8477d0ff7c7 = L.circleMarker(
+                [36.9, -76.239],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_65a64b08ad419b4841ae5f3baaa621c5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_83fddacb4dc342176179bac18cee6a44 = $(`<div id="html_83fddacb4dc342176179bac18cee6a44" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (76)<br>     <b>Actual risk:</b> High (59)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_65a64b08ad419b4841ae5f3baaa621c5.setContent(html_83fddacb4dc342176179bac18cee6a44);
+            
+        
+
+        circle_marker_b6cca59a9fa30453371ea8477d0ff7c7.bindPopup(popup_65a64b08ad419b4841ae5f3baaa621c5)
+        ;
+
+        
+    
+    
+            var circle_marker_68e3629d58a3e4e671802d26599dd65b = L.circleMarker(
+                [36.9, -76.217],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_8e4bdb0a08da419289a98a349a07558c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_67027d74d786b7934598342923eb2b41 = $(`<div id="html_67027d74d786b7934598342923eb2b41" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (61)<br>     <b>Actual risk:</b> High (111)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_8e4bdb0a08da419289a98a349a07558c.setContent(html_67027d74d786b7934598342923eb2b41);
+            
+        
+
+        circle_marker_68e3629d58a3e4e671802d26599dd65b.bindPopup(popup_8e4bdb0a08da419289a98a349a07558c)
+        ;
+
+        
+    
+    
+            var circle_marker_d74cca9f82c12b7d99b012860af29fcc = L.circleMarker(
+                [36.901, -76.275],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_237a5b79a46c8b4e8ecdb1335de63235 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f390954b81adc7009b9a5cab00233b42 = $(`<div id="html_f390954b81adc7009b9a5cab00233b42" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (74)<br>     <b>Actual risk:</b> Very High (217)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_237a5b79a46c8b4e8ecdb1335de63235.setContent(html_f390954b81adc7009b9a5cab00233b42);
+            
+        
+
+        circle_marker_d74cca9f82c12b7d99b012860af29fcc.bindPopup(popup_237a5b79a46c8b4e8ecdb1335de63235)
+        ;
+
+        
+    
+    
+            var circle_marker_38ddc319862f29619a59b58c6658f7ce = L.circleMarker(
+                [36.905, -76.237],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_9763078ca10870bb014f0eddc778dd70 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_29930fad1b07fb095401ca62154c8ca4 = $(`<div id="html_29930fad1b07fb095401ca62154c8ca4" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (76)<br>     <b>Actual risk:</b> High (55)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_9763078ca10870bb014f0eddc778dd70.setContent(html_29930fad1b07fb095401ca62154c8ca4);
+            
+        
+
+        circle_marker_38ddc319862f29619a59b58c6658f7ce.bindPopup(popup_9763078ca10870bb014f0eddc778dd70)
+        ;
+
+        
+    
+    
+            var circle_marker_a0d00eca3923165668bd4b507bea8587 = L.circleMarker(
+                [36.906, -76.255],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_c6a9ae9815ccec7685e10e2eb7115ef4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f7965cf6147e1c5fcf87f294d078f8ac = $(`<div id="html_f7965cf6147e1c5fcf87f294d078f8ac" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (157)<br>     <b>Actual risk:</b> Very High (360)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_c6a9ae9815ccec7685e10e2eb7115ef4.setContent(html_f7965cf6147e1c5fcf87f294d078f8ac);
+            
+        
+
+        circle_marker_a0d00eca3923165668bd4b507bea8587.bindPopup(popup_c6a9ae9815ccec7685e10e2eb7115ef4)
+        ;
+
+        
+    
+    
+            var circle_marker_572fe4e5226b058c8b6a42fc78bdd080 = L.circleMarker(
+                [36.909, -76.267],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_f5805d19788c358361496143ab0dab56 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8769c8aff82e1ce83b1385def325c6d3 = $(`<div id="html_8769c8aff82e1ce83b1385def325c6d3" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (58)<br>     <b>Actual risk:</b> High (122)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_f5805d19788c358361496143ab0dab56.setContent(html_8769c8aff82e1ce83b1385def325c6d3);
+            
+        
+
+        circle_marker_572fe4e5226b058c8b6a42fc78bdd080.bindPopup(popup_f5805d19788c358361496143ab0dab56)
+        ;
+
+        
+    
+    
+            var circle_marker_127c4060ce1303168d4ce2863fdb23b9 = L.circleMarker(
+                [36.911, -76.302],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_3a78ad23f240423e1a9e83df53d8daf8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2d00c74f392e8304b2eb88b3c4199ebc = $(`<div id="html_2d00c74f392e8304b2eb88b3c4199ebc" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (1)<br>     <b>Actual risk:</b> Low (3)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_3a78ad23f240423e1a9e83df53d8daf8.setContent(html_2d00c74f392e8304b2eb88b3c4199ebc);
+            
+        
+
+        circle_marker_127c4060ce1303168d4ce2863fdb23b9.bindPopup(popup_3a78ad23f240423e1a9e83df53d8daf8)
+        ;
+
+        
+    
+    
+            var circle_marker_f0185b3e41f1bd3f90130417b5e631b6 = L.circleMarker(
+                [36.912, -76.293],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_523230dfcbc14f9c964819eb7e0d57de = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9a09d13f85dba9a3fef7a192c6e76aba = $(`<div id="html_9a09d13f85dba9a3fef7a192c6e76aba" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (103)<br>     <b>Actual risk:</b> Moderate (42)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_523230dfcbc14f9c964819eb7e0d57de.setContent(html_9a09d13f85dba9a3fef7a192c6e76aba);
+            
+        
+
+        circle_marker_f0185b3e41f1bd3f90130417b5e631b6.bindPopup(popup_523230dfcbc14f9c964819eb7e0d57de)
+        ;
+
+        
+    
+    
+            var circle_marker_c3f30732aa29d5f5e05b29b7648c22a6 = L.circleMarker(
+                [36.913, -76.314],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_ee1b731f894207e96b0af409b60a20f1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2aa32ee85baefc79183c5b2e63aee170 = $(`<div id="html_2aa32ee85baefc79183c5b2e63aee170" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (90)<br>     <b>Actual risk:</b> High (78)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_ee1b731f894207e96b0af409b60a20f1.setContent(html_2aa32ee85baefc79183c5b2e63aee170);
+            
+        
+
+        circle_marker_c3f30732aa29d5f5e05b29b7648c22a6.bindPopup(popup_ee1b731f894207e96b0af409b60a20f1)
+        ;
+
+        
+    
+    
+            var circle_marker_13b70a80e78c8b5411e8025d1eb8bbfa = L.circleMarker(
+                [36.913, -76.274],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_acbe681d6dc037cb08bc895473d3f66d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4d999d9683cac1d9c7e285a729adc6f = $(`<div id="html_b4d999d9683cac1d9c7e285a729adc6f" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (10)<br>     <b>Actual risk:</b> High (125)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_acbe681d6dc037cb08bc895473d3f66d.setContent(html_b4d999d9683cac1d9c7e285a729adc6f);
+            
+        
+
+        circle_marker_13b70a80e78c8b5411e8025d1eb8bbfa.bindPopup(popup_acbe681d6dc037cb08bc895473d3f66d)
+        ;
+
+        
+    
+    
+            var circle_marker_ac3f7eed5a31db50b62dee95cca583b1 = L.circleMarker(
+                [36.914, -76.225],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_e9b5add80f005c6f7dacea36c6529a6d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_559fbd0bc19ef0c573c66c47408a1e5a = $(`<div id="html_559fbd0bc19ef0c573c66c47408a1e5a" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (117)<br>     <b>Actual risk:</b> High (99)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_e9b5add80f005c6f7dacea36c6529a6d.setContent(html_559fbd0bc19ef0c573c66c47408a1e5a);
+            
+        
+
+        circle_marker_ac3f7eed5a31db50b62dee95cca583b1.bindPopup(popup_e9b5add80f005c6f7dacea36c6529a6d)
+        ;
+
+        
+    
+    
+            var circle_marker_dc78640873aea175b68fa1678e125fb1 = L.circleMarker(
+                [36.915, -76.298],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_6f60b590d2088627a4badfc409869c20 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1fb0ad82b99f99f2914e16ba0e43f013 = $(`<div id="html_1fb0ad82b99f99f2914e16ba0e43f013" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (13)<br>     <b>Actual risk:</b> High (56)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_6f60b590d2088627a4badfc409869c20.setContent(html_1fb0ad82b99f99f2914e16ba0e43f013);
+            
+        
+
+        circle_marker_dc78640873aea175b68fa1678e125fb1.bindPopup(popup_6f60b590d2088627a4badfc409869c20)
+        ;
+
+        
+    
+    
+            var circle_marker_d95d178bb9c7405e517a829e9a2abe47 = L.circleMarker(
+                [36.915, -76.263],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_88a06e5478bc4acbbbe0c80da2cc3929 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4decb7abb0396a0649d062ba42a9ac37 = $(`<div id="html_4decb7abb0396a0649d062ba42a9ac37" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (160)<br>     <b>Actual risk:</b> High (51)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_88a06e5478bc4acbbbe0c80da2cc3929.setContent(html_4decb7abb0396a0649d062ba42a9ac37);
+            
+        
+
+        circle_marker_d95d178bb9c7405e517a829e9a2abe47.bindPopup(popup_88a06e5478bc4acbbbe0c80da2cc3929)
+        ;
+
+        
+    
+    
+            var circle_marker_22e3c809f6f881dde6f5d77122f51e39 = L.circleMarker(
+                [36.917, -76.243],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_5006ed182fa8ac0957716e0c3ca87f48 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8a249c01a0d559e2d950155caec14187 = $(`<div id="html_8a249c01a0d559e2d950155caec14187" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (6)<br>     <b>Actual risk:</b> Low (3)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_5006ed182fa8ac0957716e0c3ca87f48.setContent(html_8a249c01a0d559e2d950155caec14187);
+            
+        
+
+        circle_marker_22e3c809f6f881dde6f5d77122f51e39.bindPopup(popup_5006ed182fa8ac0957716e0c3ca87f48)
+        ;
+
+        
+    
+    
+            var circle_marker_5af12d8dbd6f2f894d582f173f783008 = L.circleMarker(
+                [36.917, -76.209],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_40e934a800bf9416bb5cb3e23d6f8b7d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_33fdaeb58c8dbf5e5a1231d2f903eff4 = $(`<div id="html_33fdaeb58c8dbf5e5a1231d2f903eff4" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (51)<br>     <b>Actual risk:</b> Moderate (11)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_40e934a800bf9416bb5cb3e23d6f8b7d.setContent(html_33fdaeb58c8dbf5e5a1231d2f903eff4);
+            
+        
+
+        circle_marker_5af12d8dbd6f2f894d582f173f783008.bindPopup(popup_40e934a800bf9416bb5cb3e23d6f8b7d)
+        ;
+
+        
+    
+    
+            var circle_marker_d47f7081c5d1229fa7cfbe76a26b1b27 = L.circleMarker(
+                [36.918, -76.236],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_3b1ab9a5f305c4c20349fd15688c618f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c5744875f8eb396404e11147be5cb7af = $(`<div id="html_c5744875f8eb396404e11147be5cb7af" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (90)<br>     <b>Actual risk:</b> Very High (292)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_3b1ab9a5f305c4c20349fd15688c618f.setContent(html_c5744875f8eb396404e11147be5cb7af);
+            
+        
+
+        circle_marker_d47f7081c5d1229fa7cfbe76a26b1b27.bindPopup(popup_3b1ab9a5f305c4c20349fd15688c618f)
+        ;
+
+        
+    
+    
+            var circle_marker_11a042945da583d96605a05647b7a52c = L.circleMarker(
+                [36.918, -76.226],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_45fcf05ea4be8a0e49f317330afe6606 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_39540f2f2f2bfa49f21a8378847852f6 = $(`<div id="html_39540f2f2f2bfa49f21a8378847852f6" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (16)<br>     <b>Actual risk:</b> Moderate (35)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_45fcf05ea4be8a0e49f317330afe6606.setContent(html_39540f2f2f2bfa49f21a8378847852f6);
+            
+        
+
+        circle_marker_11a042945da583d96605a05647b7a52c.bindPopup(popup_45fcf05ea4be8a0e49f317330afe6606)
+        ;
+
+        
+    
+    
+            var circle_marker_8cf61a43c4265509a8fa6f0b559405fc = L.circleMarker(
+                [36.92, -76.284],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_84b57666398d320337b12ab7a7bccda4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1950b35f53d0ea32065f6e5ddf95b107 = $(`<div id="html_1950b35f53d0ea32065f6e5ddf95b107" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (134)<br>     <b>Actual risk:</b> High (185)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_84b57666398d320337b12ab7a7bccda4.setContent(html_1950b35f53d0ea32065f6e5ddf95b107);
+            
+        
+
+        circle_marker_8cf61a43c4265509a8fa6f0b559405fc.bindPopup(popup_84b57666398d320337b12ab7a7bccda4)
+        ;
+
+        
+    
+    
+            var circle_marker_063c4bf46b8ef68fb1257a14e46ea86e = L.circleMarker(
+                [36.92, -76.212],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_1f6b75b19ca02c1a04a579b609b17444 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a4228baa76c3b05e0d735dfc42c2799a = $(`<div id="html_a4228baa76c3b05e0d735dfc42c2799a" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (5)<br>     <b>Actual risk:</b> Moderate (20)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_1f6b75b19ca02c1a04a579b609b17444.setContent(html_a4228baa76c3b05e0d735dfc42c2799a);
+            
+        
+
+        circle_marker_063c4bf46b8ef68fb1257a14e46ea86e.bindPopup(popup_1f6b75b19ca02c1a04a579b609b17444)
+        ;
+
+        
+    
+    
+            var circle_marker_4aa15594a6690909283301f5bc9096fb = L.circleMarker(
+                [36.921, -76.197],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_9e1811a50c742ed0b2bd3364c33ef701 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5036556814455bedfd3b1f4ad4d4a747 = $(`<div id="html_5036556814455bedfd3b1f4ad4d4a747" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (35)<br>     <b>Actual risk:</b> Moderate (47)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_9e1811a50c742ed0b2bd3364c33ef701.setContent(html_5036556814455bedfd3b1f4ad4d4a747);
+            
+        
+
+        circle_marker_4aa15594a6690909283301f5bc9096fb.bindPopup(popup_9e1811a50c742ed0b2bd3364c33ef701)
+        ;
+
+        
+    
+    
+            var circle_marker_22238a91a303443ff04e91a3ea4f9979 = L.circleMarker(
+                [36.923, -76.215],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_da87c629f6cebf01bad607489c65db44 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e841c08651825a7125b2e80a888b9d0c = $(`<div id="html_e841c08651825a7125b2e80a888b9d0c" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (90)<br>     <b>Actual risk:</b> High (107)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_da87c629f6cebf01bad607489c65db44.setContent(html_e841c08651825a7125b2e80a888b9d0c);
+            
+        
+
+        circle_marker_22238a91a303443ff04e91a3ea4f9979.bindPopup(popup_da87c629f6cebf01bad607489c65db44)
+        ;
+
+        
+    
+    
+            var circle_marker_2d41072e19769fbaa16fa60b3fad78d3 = L.circleMarker(
+                [36.924, -76.261],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_8e218300e5b5b5fc6783fd4e87120ea6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e7e7062cd386d32b9debbe516e556b14 = $(`<div id="html_e7e7062cd386d32b9debbe516e556b14" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (150)<br>     <b>Actual risk:</b> High (145)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_8e218300e5b5b5fc6783fd4e87120ea6.setContent(html_e7e7062cd386d32b9debbe516e556b14);
+            
+        
+
+        circle_marker_2d41072e19769fbaa16fa60b3fad78d3.bindPopup(popup_8e218300e5b5b5fc6783fd4e87120ea6)
+        ;
+
+        
+    
+    
+            var circle_marker_72817adf3e05af8d936e35e7797e3860 = L.circleMarker(
+                [36.924, -76.235],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_bf16d1c3ca8b1748c18be2a83a847ab1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_477d5b1273b2aa72150ca2fd28d13c53 = $(`<div id="html_477d5b1273b2aa72150ca2fd28d13c53" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (82)<br>     <b>Actual risk:</b> High (142)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_bf16d1c3ca8b1748c18be2a83a847ab1.setContent(html_477d5b1273b2aa72150ca2fd28d13c53);
+            
+        
+
+        circle_marker_72817adf3e05af8d936e35e7797e3860.bindPopup(popup_bf16d1c3ca8b1748c18be2a83a847ab1)
+        ;
+
+        
+    
+    
+            var circle_marker_c3f87e8123bd333c74e920d329a0faec = L.circleMarker(
+                [36.925, -76.268],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_1818eab1286d6bd1f15964161c192a47 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_06873358918369e5e160552b9917bfc5 = $(`<div id="html_06873358918369e5e160552b9917bfc5" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (71)<br>     <b>Actual risk:</b> High (133)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_1818eab1286d6bd1f15964161c192a47.setContent(html_06873358918369e5e160552b9917bfc5);
+            
+        
+
+        circle_marker_c3f87e8123bd333c74e920d329a0faec.bindPopup(popup_1818eab1286d6bd1f15964161c192a47)
+        ;
+
+        
+    
+    
+            var circle_marker_8b211b3f4e2a4f6a8e072b0c98104f3d = L.circleMarker(
+                [36.927, -76.308],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_42114f26265b7744af9d24bb4b521938 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b3834e07868805367ba6d59e138297ab = $(`<div id="html_b3834e07868805367ba6d59e138297ab" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (2)<br>     <b>Actual risk:</b> Moderate (21)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_42114f26265b7744af9d24bb4b521938.setContent(html_b3834e07868805367ba6d59e138297ab);
+            
+        
+
+        circle_marker_8b211b3f4e2a4f6a8e072b0c98104f3d.bindPopup(popup_42114f26265b7744af9d24bb4b521938)
+        ;
+
+        
+    
+    
+            var circle_marker_96dc38a1325a1961e3cc54d086a40d2c = L.circleMarker(
+                [36.927, -76.182],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_9195d5b46624346a0ab3d236419d3c96 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f1de2c0525fb3762bf2b23239ca2011e = $(`<div id="html_f1de2c0525fb3762bf2b23239ca2011e" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (21)<br>     <b>Actual risk:</b> Low (3)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_9195d5b46624346a0ab3d236419d3c96.setContent(html_f1de2c0525fb3762bf2b23239ca2011e);
+            
+        
+
+        circle_marker_96dc38a1325a1961e3cc54d086a40d2c.bindPopup(popup_9195d5b46624346a0ab3d236419d3c96)
+        ;
+
+        
+    
+    
+            var circle_marker_8ea256945c826d7ce70fa2b2bb65a242 = L.circleMarker(
+                [36.929, -76.24],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_0b6b3118c599c7dad9b245ab511ab050 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4a1f82cc0bf9f3c955a55ee01d6d3b6c = $(`<div id="html_4a1f82cc0bf9f3c955a55ee01d6d3b6c" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (44)<br>     <b>Actual risk:</b> Moderate (47)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_0b6b3118c599c7dad9b245ab511ab050.setContent(html_4a1f82cc0bf9f3c955a55ee01d6d3b6c);
+            
+        
+
+        circle_marker_8ea256945c826d7ce70fa2b2bb65a242.bindPopup(popup_0b6b3118c599c7dad9b245ab511ab050)
+        ;
+
+        
+    
+    
+            var circle_marker_3616814810912efc516d4a91acde3690 = L.circleMarker(
+                [36.93, -76.228],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_5234f0f8d6fb363bab68f8e6eaf7d76e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ba8c52eb1b6d3e0fab2ff5a13c2ca462 = $(`<div id="html_ba8c52eb1b6d3e0fab2ff5a13c2ca462" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (3)<br>     <b>Actual risk:</b> Moderate (24)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_5234f0f8d6fb363bab68f8e6eaf7d76e.setContent(html_ba8c52eb1b6d3e0fab2ff5a13c2ca462);
+            
+        
+
+        circle_marker_3616814810912efc516d4a91acde3690.bindPopup(popup_5234f0f8d6fb363bab68f8e6eaf7d76e)
+        ;
+
+        
+    
+    
+            var circle_marker_210c5c1ca4fd4321c854927dc257af37 = L.circleMarker(
+                [36.931, -76.21],
+                {"bubblingMouseEvents": true, "color": "#d7191c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_8a49d088f16d86057cf906123978a795 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_24c4895b7d77b78f1b2c70e45b973bb2 = $(`<div id="html_24c4895b7d77b78f1b2c70e45b973bb2" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Very High (231)<br>     <b>Actual risk:</b> Very High (203)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_8a49d088f16d86057cf906123978a795.setContent(html_24c4895b7d77b78f1b2c70e45b973bb2);
+            
+        
+
+        circle_marker_210c5c1ca4fd4321c854927dc257af37.bindPopup(popup_8a49d088f16d86057cf906123978a795)
+        ;
+
+        
+    
+    
+            var circle_marker_0368ae4c0d528e56bdc3bde8b4adf1a2 = L.circleMarker(
+                [36.933, -76.253],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_6af0144a6e1349afa483dd3a9ee34ec5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0090c3af0c7d5562eb9f43f0589d8ba2 = $(`<div id="html_0090c3af0c7d5562eb9f43f0589d8ba2" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (60)<br>     <b>Actual risk:</b> High (51)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_6af0144a6e1349afa483dd3a9ee34ec5.setContent(html_0090c3af0c7d5562eb9f43f0589d8ba2);
+            
+        
+
+        circle_marker_0368ae4c0d528e56bdc3bde8b4adf1a2.bindPopup(popup_6af0144a6e1349afa483dd3a9ee34ec5)
+        ;
+
+        
+    
+    
+            var circle_marker_47b9471ba73469ee3a42fc320b04c846 = L.circleMarker(
+                [36.934, -76.221],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_d188bb26717fddacda9f124905c13258 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_29b44112ae2e36a78add77da72727d57 = $(`<div id="html_29b44112ae2e36a78add77da72727d57" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (152)<br>     <b>Actual risk:</b> Very High (424)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_d188bb26717fddacda9f124905c13258.setContent(html_29b44112ae2e36a78add77da72727d57);
+            
+        
+
+        circle_marker_47b9471ba73469ee3a42fc320b04c846.bindPopup(popup_d188bb26717fddacda9f124905c13258)
+        ;
+
+        
+    
+    
+            var circle_marker_623dc9d71c191d42c3d714f7b62e1573 = L.circleMarker(
+                [36.936, -76.269],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_bb01014444f62f523b4135d38773cdc7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1dd8b234274cc26cdad7e2a4bc353843 = $(`<div id="html_1dd8b234274cc26cdad7e2a4bc353843" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (97)<br>     <b>Actual risk:</b> Very High (264)<br>     <b>Accuracy class:</b> ❌ Incorrect     </div>`)[0];
+                popup_bb01014444f62f523b4135d38773cdc7.setContent(html_1dd8b234274cc26cdad7e2a4bc353843);
+            
+        
+
+        circle_marker_623dc9d71c191d42c3d714f7b62e1573.bindPopup(popup_bb01014444f62f523b4135d38773cdc7)
+        ;
+
+        
+    
+    
+            var circle_marker_d1ffa668586615a644e6db1977ae9f67 = L.circleMarker(
+                [36.937, -76.226],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_cdcbbaa4f0d12c9228fff6d0ada3f563 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9801b97bc664c35d7a858b286eaa1997 = $(`<div id="html_9801b97bc664c35d7a858b286eaa1997" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (190)<br>     <b>Actual risk:</b> High (125)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_cdcbbaa4f0d12c9228fff6d0ada3f563.setContent(html_9801b97bc664c35d7a858b286eaa1997);
+            
+        
+
+        circle_marker_d1ffa668586615a644e6db1977ae9f67.bindPopup(popup_cdcbbaa4f0d12c9228fff6d0ada3f563)
+        ;
+
+        
+    
+    
+            var circle_marker_f184dcd07122da3447c16ecedeaafc8f = L.circleMarker(
+                [36.941, -76.258],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_b0fa378045bcf55e4f75675ca92d6e1b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4768e1b3bc0d6af69edb139712c25ce4 = $(`<div id="html_4768e1b3bc0d6af69edb139712c25ce4" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (58)<br>     <b>Actual risk:</b> High (145)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_b0fa378045bcf55e4f75675ca92d6e1b.setContent(html_4768e1b3bc0d6af69edb139712c25ce4);
+            
+        
+
+        circle_marker_f184dcd07122da3447c16ecedeaafc8f.bindPopup(popup_b0fa378045bcf55e4f75675ca92d6e1b)
+        ;
+
+        
+    
+    
+            var circle_marker_3455cbf45e3f2f6ac9ee3d7d967996c0 = L.circleMarker(
+                [36.945, -76.264],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_30d68864acf86d267eff83e0daf99056 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dee8f79f05b147dd596999376399ecbb = $(`<div id="html_dee8f79f05b147dd596999376399ecbb" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (1)<br>     <b>Actual risk:</b> Low (7)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_30d68864acf86d267eff83e0daf99056.setContent(html_dee8f79f05b147dd596999376399ecbb);
+            
+        
+
+        circle_marker_3455cbf45e3f2f6ac9ee3d7d967996c0.bindPopup(popup_30d68864acf86d267eff83e0daf99056)
+        ;
+
+        
+    
+    
+            var circle_marker_ce64b63f98f8830df9cc339542221259 = L.circleMarker(
+                [36.946, -76.265],
+                {"bubblingMouseEvents": true, "color": "#abd9e9", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_cbe1b43f39684c4a1527b96a7694876e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fca27a3798ca4bc699d6718361002995 = $(`<div id="html_fca27a3798ca4bc699d6718361002995" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Moderate (37)<br>     <b>Actual risk:</b> Moderate (15)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_cbe1b43f39684c4a1527b96a7694876e.setContent(html_fca27a3798ca4bc699d6718361002995);
+            
+        
+
+        circle_marker_ce64b63f98f8830df9cc339542221259.bindPopup(popup_cbe1b43f39684c4a1527b96a7694876e)
+        ;
+
+        
+    
+    
+            var circle_marker_fa843355ef29dad72d7893169c3421b8 = L.circleMarker(
+                [36.946, -76.243],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_f3e36be98b2237c67c1a916a5a2244da = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_512bae4cfc9497ffb6364075eced061f = $(`<div id="html_512bae4cfc9497ffb6364075eced061f" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (137)<br>     <b>Actual risk:</b> High (127)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_f3e36be98b2237c67c1a916a5a2244da.setContent(html_512bae4cfc9497ffb6364075eced061f);
+            
+        
+
+        circle_marker_fa843355ef29dad72d7893169c3421b8.bindPopup(popup_f3e36be98b2237c67c1a916a5a2244da)
+        ;
+
+        
+    
+    
+            var circle_marker_bc3ec8baa3eab251339fcfd0cce1e171 = L.circleMarker(
+                [36.951, -76.259],
+                {"bubblingMouseEvents": true, "color": "#2c7bb6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_eb495bd3841521fde56ffb14fe22d596 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_487ea0ba3bf189b6a77565a4e33cb756 = $(`<div id="html_487ea0ba3bf189b6a77565a4e33cb756" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> Low (3)<br>     <b>Actual risk:</b> Low (2)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_eb495bd3841521fde56ffb14fe22d596.setContent(html_487ea0ba3bf189b6a77565a4e33cb756);
+            
+        
+
+        circle_marker_bc3ec8baa3eab251339fcfd0cce1e171.bindPopup(popup_eb495bd3841521fde56ffb14fe22d596)
+        ;
+
+        
+    
+    
+            var circle_marker_f78ec95ddf9327f66d3c5f530cbd364c = L.circleMarker(
+                [36.956, -76.263],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_4c865f6148b935712db9b20b733e063f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6a227da0ba20162e7ee71b6d6b789d24 = $(`<div id="html_6a227da0ba20162e7ee71b6d6b789d24" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (140)<br>     <b>Actual risk:</b> High (152)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_4c865f6148b935712db9b20b733e063f.setContent(html_6a227da0ba20162e7ee71b6d6b789d24);
+            
+        
+
+        circle_marker_f78ec95ddf9327f66d3c5f530cbd364c.bindPopup(popup_4c865f6148b935712db9b20b733e063f)
+        ;
+
+        
+    
+    
+            var circle_marker_9a6903e0d4d5ac910f37a51855723aac = L.circleMarker(
+                [36.966, -76.289],
+                {"bubblingMouseEvents": true, "color": "#fdae61", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_c22e72dba7345c320133912f4b7239a3);
+        
+    
+        var popup_4a94002d8fb0f62ccf66a5a300c4c3f6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ba804e9932a71b71b4ffc99a251f7890 = $(`<div id="html_ba804e9932a71b71b4ffc99a251f7890" style="width: 100.0%; height: 100.0%;">     <b>Species:</b> Aedes Albopictus<br>     <b>Predicted risk:</b> High (131)<br>     <b>Actual risk:</b> High (89)<br>     <b>Accuracy class:</b>  Correct     </div>`)[0];
+                popup_4a94002d8fb0f62ccf66a5a300c4c3f6.setContent(html_ba804e9932a71b71b4ffc99a251f7890);
+            
+        
+
+        circle_marker_9a6903e0d4d5ac910f37a51855723aac.bindPopup(popup_4a94002d8fb0f62ccf66a5a300c4c3f6)
+        ;
+
+        
+    
+</script>
+</html>
